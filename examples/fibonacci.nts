@@ -1,0 +1,16 @@
+import io;
+
+fn fib(ulong x) {
+    ulong n; // 0
+    ulong first;
+    ulong second = 1;
+    for(ulong i=1; i <= x; i++) {
+        n = first + second;
+        first = second;
+        second = n;
+    }
+}
+
+int main() {
+    io::print(fib()
+}
