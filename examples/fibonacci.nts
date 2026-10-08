@@ -12,5 +12,6 @@ fn fib(ulong x) {
 }
 
 int main() {
-    io::print(fib()
+    io::print(fib());
+    // return 0 by default
 }
