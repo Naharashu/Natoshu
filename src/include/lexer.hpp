@@ -67,6 +67,8 @@ enum class TokenKind : uint8_t {
     ULONG,
     NULL_,
     VOID_TYPE,
+    STRING_T,
+    FLOATING_VAL,
     CONST,
     COMPTIME,
     AUTO_TYPE,
@@ -111,5 +113,124 @@ struct lexer {
 
     std::vector<token> lex();
 };
+
+inline std::string disassemble_tok_type(TokenKind type) {
+  switch (type) {
+    case TokenKind::CHAR:
+      return "char";
+    case TokenKind::SHORT:
+      return "short";
+    case TokenKind::INT:
+      return "int";
+    case TokenKind::LONG:
+      return "long";
+    case TokenKind::AUTO_TYPE:
+      return "auto";
+    case TokenKind::UCHAR: 
+      return "uchar";
+    case TokenKind::USHORT:
+      return "ushort";
+    case TokenKind::UINT:
+      return "uint";
+    case TokenKind::ULONG:
+      return "ulong";
+    case TokenKind::FLOAT:
+      return "float";
+    case TokenKind::DOUBLE:
+      return "double";
+    case TokenKind::BOOL:
+      return "bool";
+    case TokenKind::STRING_T:
+      return "string";
+    case TokenKind::SEMI:
+      return ";";
+    case TokenKind::COMA:
+      return ",";
+    case TokenKind::DOT:
+      return ".";
+    case TokenKind::ID:
+      return "ID";
+    case TokenKind::L_BRACKET:
+      return "(";
+    case TokenKind::R_BRACKET:
+      return ")";
+    case TokenKind::L_SQ_BRACKET:
+      return "[";
+    case TokenKind::R_SQ_BRACKET:
+      return "]";
+    case TokenKind::L_BRACES:
+      return "{";
+    case TokenKind::R_BRACES:
+      return "}";
+    case TokenKind::NUMBER:
+      return "number";
+    case TokenKind::FLOATING_VAL:
+      return "floating point number";
+    case TokenKind::FN:
+      return "fn";
+    case TokenKind::RETURN:
+      return "return";
+    case TokenKind::WHILE:
+      return "while";
+    case TokenKind::FOR:
+      return "for";
+    case TokenKind::IMPORT:
+      return "import";
+    case TokenKind::THIS:
+      return "this";
+    case TokenKind::REF:
+      return "ref";
+    case TokenKind::IF:
+      return "if";
+    case TokenKind::ELIF:
+      return "elif";
+    case TokenKind::ELSE:
+      return "else";
+    case TokenKind::TRUE:
+      return "true";
+    case TokenKind::FALSE:
+      return "false";
+    case TokenKind::PLUS:
+      return "+";
+    case TokenKind::MINUS:
+      return "-";
+    case TokenKind::STAR:
+      return "*";
+    case TokenKind::SLASH:
+      return "/";
+    case TokenKind::MOD:
+      return "%";
+    case TokenKind::EQ:
+      return "=";
+    case TokenKind::AND:
+      return "and";
+    case TokenKind::OR:
+      return "or";
+    case TokenKind::LESS:
+      return "<";
+    case TokenKind::BIGGER:
+      return ">";
+    case TokenKind::LEQUAL:
+      return "<=";
+    case TokenKind::BEQUAL:
+      return ">=";
+    case TokenKind::NEQUAL:
+      return "!=";
+    case TokenKind::EQUAL:
+      return "==";
+    case TokenKind::CONST:
+      return "const";
+    case TokenKind::XOR:
+      return "xor";
+    case TokenKind::AND_B:
+      return "bitwise and";
+    case TokenKind::OR_B:
+      return "bitwise or";
+    case TokenKind::EOF_:
+      return "EOF";
+    default:
+      return "unknown token";
+  }
+}
 
 #endif

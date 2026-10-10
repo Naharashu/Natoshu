@@ -6,6 +6,7 @@ struct generator;
 
 #include "common.hpp"
 #include <cstdint>
+#include "lexer.hpp"
 
 enum class ast_type : uint8_t {
     NONE,
@@ -45,5 +46,39 @@ struct ASTNode {
 };
 
 using astptr = std::unique_ptr<ASTNode>;
+
+struct Node : ASTNode {
+    ast_type kind = ast_type::JUSTNODE;
+    token t;
+
+    Node(const token& tok) {
+        t = tok;
+    }
+};
+
+struct BinNode : ASTNode {
+    ast_type kind = ast_type::BINARY;
+    token op;
+    astptr left;
+    astptr right;
+
+    BinNode(const token& t, astptr lhs, astptr rhs) {
+        op = t;
+        left = std::move(lhs);
+        right = std::move(rhs);
+    }
+};
+
+struct UnaryNode : ASTNode {
+    ast_type kind = ast_type::UNARY;
+
+    token op;
+    astptr right;
+
+    UnaryNode(const token& t, astptr rhs) {
+        op = t;
+        right = std::move(rhs);
+    }
+};
 
 #endif
