@@ -227,6 +227,11 @@ std::vector<token> lexer::lex() {
                 ++i;
                 ++col;
                 continue;
+            case '~':
+                lexed.push_back(make_token(TokenKind::NOT_B, start_line, start_col));
+                ++i;
+                ++col;
+                continue;
             case '&':
                 if (next == '&') {
                     lexed.push_back(make_token(TokenKind::AND, start_line, start_col));

@@ -18,6 +18,7 @@ enum class TokenKind : uint8_t {
     EQ,
     EQUAL,
     NOT,
+    NOT_B,
     NEQUAL,
     LESS,
     LEQUAL,

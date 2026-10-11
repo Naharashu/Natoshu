@@ -24,6 +24,13 @@ struct parser {
         }
         return src[pos++];
     }
+    token consume() {
+        if(pos >= src.size()) {
+            sema.error(src[pos], "Unexpected end of input\n");
+            return {.kind=TokenKind::EOF_};
+        }
+        return src[pos++];
+    }
     inline token peek() {
         if(pos >= src.size()) {
             sema.error(src[pos], "Unexpected end of input\n");
@@ -42,6 +49,7 @@ struct parser {
     std::vector<astptr> parse();
     astptr parse_statement();
     astptr parse_factor();
+    astptr parse_term();
     astptr parse_unary();
     astptr parse_expr();
     astptr parse_xor();
@@ -49,6 +57,8 @@ struct parser {
     astptr parse_and();
     astptr parse_or();
     astptr parse_and_binary();
+    astptr parse_equality();
+    astptr parse_comp();
     astptr parse_or_binary();
 };
 
