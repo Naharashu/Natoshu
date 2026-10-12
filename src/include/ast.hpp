@@ -2,9 +2,10 @@
 #define AST_H
 
 #include <memory>
+#include <string>
+#include <utility>
 struct generator;
 
-#include "common.hpp"
 #include <cstdint>
 #include "lexer.hpp"
 
@@ -35,12 +36,18 @@ enum class ast_type : uint8_t {
     NAMESPACE,
 };
 
+
+
 struct ASTNode {
     virtual ~ASTNode() = default;
 
-    ast_type kind;
+    ast_type kind = ast_type::NONE;
     uint64_t l = 1;
     uint64_t c = 1;
+
+    ASTNode() = default;
+    ASTNode(ast_type node_kind, const token& source)
+        : kind(node_kind), l(source.line), c(source.col) {}
 
     virtual std::string gen(generator &g);
 };
@@ -48,37 +55,32 @@ struct ASTNode {
 using astptr = std::unique_ptr<ASTNode>;
 
 struct Node : ASTNode {
-    ast_type kind = ast_type::JUSTNODE;
     token t;
 
-    Node(const token& tok) {
-        t = tok;
-    }
+    explicit Node(const token& tok) : ASTNode(ast_type::JUSTNODE, tok), t(tok) {}
 };
 
 struct BinNode : ASTNode {
-    ast_type kind = ast_type::BINARY;
     token op;
     astptr left;
     astptr right;
 
-    BinNode(const token& t, astptr lhs, astptr rhs) {
-        op = t;
-        left = std::move(lhs);
-        right = std::move(rhs);
-    }
+    BinNode(const token& tok, astptr lhs, astptr rhs)
+        : ASTNode(ast_type::BINARY, tok), op(tok), left(std::move(lhs)), right(std::move(rhs)) {}
 };
 
 struct UnaryNode : ASTNode {
-    ast_type kind = ast_type::UNARY;
-
     token op;
     astptr right;
 
-    UnaryNode(const token& t, astptr rhs) {
-        op = t;
-        right = std::move(rhs);
-    }
+    UnaryNode(const token& tok, astptr rhs)
+        : ASTNode(ast_type::UNARY, tok), op(tok), right(std::move(rhs)) {}
 };
+
+struct VarDeclNode : ASTNode {
+    
+};
+
+
 
 #endif
